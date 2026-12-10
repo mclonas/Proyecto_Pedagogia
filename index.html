@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Educación y Pedagogía — Cuaderno Académico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=Shantell+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#portada">Ir al contenido principal</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#portada" class="brand-title">Cuaderno de Pedagogía</a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        <span>Menú</span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#portada" class="nav-link is-active" data-section="portada">Portada</a></li>
+          <li><a href="#educacion" class="nav-link" data-section="educacion">Educación</a></li>
+          <li><a href="#pedagogia" class="nav-link" data-section="pedagogia">Pedagogía</a></li>
+          <li><a href="#lecturas" class="nav-link" data-section="lecturas">Lecturas</a></li>
+          <li><a href="#reflexion" class="nav-link" data-section="reflexion">Reflexión</a></li>
+          <li><a href="#referencias" class="nav-link" data-section="referencias">Referencias</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. PORTADA -->
+    <section id="portada" class="section section-portada" aria-labelledby="portada-heading">
+      <div class="container portada-grid">
+        <div class="portada-intro">
+          <span class="section-pill pill-secondary">Portada</span>
+          <h1 id="portada-heading" class="portada-title">
+            Educación y Pedagogía
+          </h1>
+          <p class="portada-subtitle">
+            Un resumen de los significados por autor, hechos históricos y las características fundamentales de la educación y la pedagogía a partir de las lecturas del curso :)
+          </p>
+          <div class="portada-actions">
+            <a href="#educacion" class="btn btn-educacion">Ir a Educación</a>
+            <a href="#lecturas" class="btn btn-lecturas">Ver Lecturas</a>
+          </div>
+        </div>
+
+        <!-- DATOS DE PORTADA:  -->
+        <aside class="portada-card" aria-label="Datos académicos del proyecto">
+          <h2 class="portada-card-title">Datos</h2>
+          <dl class="meta-list">
+            <div class="meta-item">
+              <dt>Materia</dt>
+              <dd>Introducción a la pedagogía I</dd>
+            </div>
+            <div class="meta-item">
+              <dt>Universidad</dt>
+              <dd>Universidad Pedagógica Nacional</dd>
+            </div>
+            <div class="meta-item">
+              <dt>Alumno</dt>
+              <dd>Alonso Alarcon Raul</dd>
+            </div>
+            <div class="meta-item">
+              <dt>Fecha</dt>
+              <dd>9 de diciembre del 2026</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. EDUCACIÓN -->
+    <section id="educacion" class="section section-educacion" aria-labelledby="educacion-heading">
+      <div class="container">
+        <header class="section-header header-educacion">
+          <span class="section-label">Concepto y devenir histórico</span>
+          <h2 id="educacion-heading" class="section-title">Educación</h2>
+          <p class="section-desc">
+            Definiciones segun los autores analizados y un recorrido cronológico por los hechos que nos explican la función social e institucional de la educación.
+          </p>
+        </header>
+
+        <div class="subsection">
+          <div class="subsection-head">
+            <h3 class="subsection-title">Significados por autor</h3>
+            <div
+              class="filter-bar"
+              id="edu-filter-bar"
+              role="group"
+              aria-label="Filtrar significados de Educación por lectura"
+            ></div>
+          </div>
+          <div class="authors-grid" id="edu-authors-grid"></div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-head timeline-head">
+            <h3 class="subsection-title">Línea del tiempo de Educación</h3>
+            <div class="timeline-controls">
+              <button type="button" class="btn-timeline" id="edu-tl-prev">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Anterior</span>
+              </button>
+              <button type="button" class="btn-timeline" id="edu-tl-next">
+                <span>Siguiente</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="timeline-track-wrapper timeline-theme-educacion">
+            <div
+              class="timeline-track"
+              id="edu-tl-track"
+              role="listbox"
+              aria-label="Hitos históricos de Educación"
+            ></div>
+          </div>
+          <article class="timeline-detail detail-educacion" id="edu-tl-detail" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PEDAGOGÍA -->
+    <section id="pedagogia" class="section section-pedagogia" aria-labelledby="pedagogia-heading">
+      <div class="container">
+        <header class="section-header header-pedagogia">
+          <span class="section-label">Disciplina y reflexión educativa</span>
+          <h2 id="pedagogia-heading" class="section-title">Pedagogía</h2>
+          <p class="section-desc">
+            Significados de la pedagogía, junto con los hechos históricos que nos muestran su relación con la filosofía y las ciencias auxiliares.
+          </p>
+        </header>
+
+        <div class="subsection">
+          <div class="subsection-head">
+            <h3 class="subsection-title">Significados por autor</h3>
+            <div
+              class="filter-bar"
+              id="ped-filter-bar"
+              role="group"
+              aria-label="Filtrar significados de Pedagogía por lectura"
+            ></div>
+          </div>
+          <div class="authors-grid" id="ped-authors-grid"></div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-head timeline-head">
+            <h3 class="subsection-title">Línea del tiempo de Pedagogía</h3>
+            <div class="timeline-controls">
+              <button type="button" class="btn-timeline" id="ped-tl-prev">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Anterior</span>
+              </button>
+              <button type="button" class="btn-timeline" id="ped-tl-next">
+                <span>Siguiente</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="timeline-track-wrapper timeline-theme-pedagogia">
+            <div
+              class="timeline-track"
+              id="ped-tl-track"
+              role="listbox"
+              aria-label="Hitos históricos de Pedagogía"
+            ></div>
+          </div>
+          <article class="timeline-detail detail-pedagogia" id="ped-tl-detail" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LECTURAS -->
+    <section id="lecturas" class="section section-lecturas" aria-labelledby="lecturas-heading">
+      <div class="container">
+        <header class="section-header header-lecturas">
+          <span class="section-label">Fichas de análisis</span>
+          <h2 id="lecturas-heading" class="section-title">Lecturas</h2>
+          <p class="section-desc">
+            Aqui puede seleccionar lectura por lectura para revisar su resumen general y las características que plantea sobre la educación y la pedagogía.
+          </p>
+        </header>
+
+        <div class="lecturas-tabs" id="lecturas-tabs" role="tablist" aria-label="Seleccionar lectura"></div>
+
+        <article class="lectura-sheet" id="lectura-sheet" role="tabpanel" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- 5. REFLEXIÓN -->
+    <section id="reflexion" class="section section-reflexion" aria-labelledby="reflexion-heading">
+      <div class="container">
+        <div class="reflexion-wrapper">
+          <header class="section-header header-reflexion">
+            <span class="section-label">Un vistazo a la accesibilidad</span>
+            <h2 id="reflexion-heading" class="section-title">Reflexión</h2>
+          </header>
+
+          <article class="reflexion-card">
+            <div class="reflexion-body">
+              <!--REFLEXIÓN -->
+              <p>
+           Lo que más me queda de revisar todas estas lecturas es que educar y hacer pedagogía no son lo mismo, aunque siempre andan juntas. Educar es una práctica social que existe desde siempre y en todos lados: en la familia, en la escuela, en el trabajo, en lo que vemos y escuchamos todos los días. Además es contextual, o sea, cambia según la sociedad que la sostiene y según lo que esa sociedad espera de su gente. La pedagogía, en cambio, es el campo que se sienta a pensar esa práctica: para qué se educa, a quién le sirve y cómo se hace. Gracias a las lecturas y otros materiales complementarios que vimos durante el curso, ahora tengo una visión más amplia de todo y en cierto sentido cruda por algunas noticias vistas que muestran una realidad que llega a dar asco.
+ </p>   <p>
+Sin embargo, una cosa es entenderlo en el papel y otra verlo en la realidad. Fuera de los textos, educar nunca es neutral: siempre se está conservando algo o se está abriendo la puerta a otra cosa, aunque quien enseña a veces no lo note (en mi experiencia y presiento que en la de muchos) me he topado con profesores que no tienen definído su papel, y que estos mismos sigan con puestos donde se tendría que estar ingfluyendo en la vida de los estudiantes para la construcción del yo personal pero en la realidad logran a veces inculcar ideas pesimistas o causar desinterés. Así que el reto no es solo dar clase, sino darle un sentido formativo a lo que se hace tanto de forma personal como al extenderlo al alumnado. Y ahí aparece un problema, porque los sistemas se acostumbran a medir lo que se puede contar (constancias, calificaciones, puntos en una prueba) y dejan de lado lo que de verdad importa, que es si alguien aprendió a leer, a pensar y a entender su entorno. Es muy fácil quedar atrapado en estructuras rígidas donde todos cumplen por cumplir o a veces por dinero: el docente llena formatos, el alumno entrega lo que le piden y nadie se pregunta qué quedó realmente. Por otro lado, tampoco se trata de romper todo, sino de revisar la propia práctica desde adentro para no reproducir el sistema sin darnos cuenta. Esto es algo de lo que mas he percibido a lo largo de mi vida académica, durante mis primeras etapas me mantuve en un ambiente de escuelas privadas, no fue hasta la preparatoria donde me decidí por una vocacional y después seguir en el politécnico. En el primer ambiente haciendo memoria me puedo percatar que el esfuerzo generalmente era algo recompensado o algo que te hacían buscar con el uso de diferentes técnicas psicológicas, no me era raro para mi realizar este esfuerzo con tal de aprender, aunque a veces algunos docentes lo volvían una carrera, por lo tanto recurría a la memorización, algo a lo que recurro incluso actualmente cuando lo veo necesario según las circunstancias ya que no pienso que sea algo malo, pero enseñar a los niños mediante la mera transmisión es donde no estoy de acuerdo. Las etapas tempranas para mí son las más vivas, apoyándome de los 4 estadios de Piaget donde nos indica que en cada etapa se van desarrollando diferentes zonas del cerebro y con esto habilidades para el día a día. Incurrir a la memorización en edades tempranas frena la actividad real que crea aprendizaje y con este conocimiento (y viceversa).
+ </p>   <p>
+Por otro lado durante mi estadía en el politécnico, puedo decir haber vivido esta tendencia científico-técnica, donde te separas completamente de la cultura y te enfocas en lo \”funcional\”, durante mucho tiempo no me era necesario un entendimiento profundo de las cosas o algo realmente abarcador, con seguir formulas y pasos concretos era suficiente para que me fuera bien. No fue hasta la universidad donde me puse a cuestionar esto, se sentía como algo monótono y sin sentido, al menos para mí, fue incluso gracias a materias de lingüística y formación cívica donde me encontré profesores del área de humanidades que me hicieron encontrar el campo con la amplitud que tal vez buscaba, después de muchos profesores que no me llenaban la curiosidad, que incluso la apagaban (algo tal vez gracioso es que generalmente pasaba con los matemáticos) estos parecían no tener convicción por educar, no diría que en su mayoría pero estos pocos realmente influyeron (tal vez para mal) en mi vida académica. Cumplir no es formar.
+ </p>   <p>
+Pero nada fue en vano, siempre estuve en cercanía con la tecnología y la veo como algo que sí puede aportarle al campo pedagógico, sobre todo ahora se me viene a la mente lo relacionado con la accesibilidad, que era un enfoque que me interesaba desde que estaba en la ingeniería, pero que no veía un campo claro en ella. Puedes adaptar formatos para quien no aprende igual que los demás, ajustar los tiempos para quien necesita ir más lento o repetir, volver más claros los materiales y derribar barreras físicas y económicas que dejan a mucha gente fuera: la distancia, el costo de un libro, un salón al que no se puede entrar. Eso ya es bastante. Claro que la tecnología aun no es del todo accesible, pero pienso que lo será (aun no sé si para bien o para mal, pero eso es otro tema extenso). El tema es que así como hago con este micrositio web básico, se pueden implementar en un futuro opciones como el dictado por voz para aquellos que no escuchan, filtros de color para aquellos que no ven la misma paleta de colores que muchos, etc. Vivimos en una época donde la tecnología avanza cada vez más rápido, por eso mismo siento que se esta quedando fuera del alcance de muchos, pero conforme nos vayamos adecuando a ella, la volvamos accesible y le demos un uso correcto, podría ayudar al educando a ampliar su campo.  
+ </p>   <p>
+Sin embargo, hay que ser realistas: una plataforma o una aplicación no educa por sí sola ni arregla las desigualdades de fondo. Si alguien no tiene internet, equipo o tiempo para conectarse, la tecnología solo cambia la forma de la exclusión. Y si se usa sin criterio, termina siendo una manera más cara de repetir lo mismo o de simular que se cumple. Por eso lo importante no está en la herramienta, sino en la intención pedagógica y en el criterio con que se usa. Es aquí donde concuerdo con los autores que nos remarcan las diferencias de clase, es algo muy importante, pero algo de lo que no se habla al menos en nuestra sociedad actual. Un ejemplo interesante que se me viene a la mente es China, tuvo un crecimiento récord en todos los campos, aun cuando fue silenciosamente excluido por algunos países con tendencia capitalista, no pienso que el capitalismo sea malo, pero con este como única base no creo que podremos lograr avances reales. como los que tuvo China, que si bien sigue sin ser (ni lo sera) una sociedad perfecta, pienso que es un buen ejemplo para  investigar y aprender. Sin criterio pedagógico, una pantalla es solo una pantalla.  
+ </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. REFERENCIAS -->
+    <section id="referencias" class="section section-referencias" aria-labelledby="referencias-heading">
+      <div class="container">
+        <div class="referencias-wrapper">
+          <header class="section-header header-referencias">
+            <span class="section-label">Bibliografía usada</span>
+            <h2 id="referencias-heading" class="section-title">Referencias</h2>
+          </header>
+
+          <div class="referencias-card">
+            <ul class="referencias-list" id="referencias-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">Cuaderno Educación y Pedagogía</p>
+      <a href="#portada" class="footer-top-link">Volver a Portada</a>
+    </div>
+  </footer>
+
+  <script src="data/lecturas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1303 @@
+/* ==========================================================================
+   Cuaderno Académico en Tonos Pastel — Educación y Pedagogía
+   ========================================================================== */
+
+:root {
+  /* Superficies y texto */
+  --bg-paper: #FAF8F4;
+  --bg-card: #FFFFFF;
+  --text-main: #262626;
+  --text-secondary: #555555;
+  --border-neutral: #E4DFD5;
+
+  /* Paleta Educación (Verde pastel) */
+  --edu-bg: #E1F2E7;
+  --edu-bg-soft: #F3FAF5;
+  --edu-border: #B8DFC6;
+  --edu-accent: #2D6A4F;
+
+  /* Paleta Pedagogía (Rosa pastel) */
+  --ped-bg: #FCE4EC;
+  --ped-bg-soft: #FEF5F8;
+  --ped-border: #F2C2D1;
+  --ped-accent: #9B3B5A;
+
+  /* Paleta Lecturas (Amarillo mantequilla pastel) */
+  --lec-bg: #FEF6D8;
+  --lec-bg-soft: #FFFCF0;
+  --lec-border: #F3DF99;
+  --lec-accent: #8A6D1D;
+
+  /* Paleta Reflexión y secundarios (Azul/lila pastel suave) */
+  --sec-bg: #EBF2FA;
+  --sec-bg-soft: #F6F9FD;
+  --sec-border: #C5D9F0;
+  --sec-accent: #355C8A;
+
+  /* Tipografía */
+  --font-heading: 'Shantell Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Lexend', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Geometría y espaciado */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --border-width: 1.5px;
+  --container-max: 1120px;
+  --header-height: 72px;
+}
+
+/* Reset y base accesible */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-paper);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 1.0625rem; /* ~17px para lectura descansada */
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--text-main);
+  margin-top: 0;
+  line-height: 1.28;
+}
+
+p {
+  margin-top: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Enlace de salto accesible */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 999;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 2px solid var(--text-main);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 1rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sec-accent);
+  outline-offset: 2px;
+}
+
+/* Contenedor principal */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+/* ==========================================================================
+   Barra de navegación superior fija
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(250, 248, 244, 0.96);
+  backdrop-filter: blur(6px);
+  border-bottom: var(--border-width) solid var(--border-neutral);
+}
+
+.header-inner {
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.brand-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: none;
+  color: var(--text-main);
+  white-space: nowrap;
+  padding: 0.35rem 0;
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: var(--border-width) solid var(--sec-border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.9rem;
+  min-height: 44px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.nav-toggle-icon {
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background-color: var(--text-main);
+  position: relative;
+}
+
+.nav-toggle-icon::before,
+.nav-toggle-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 18px;
+  height: 2px;
+  background-color: var(--text-main);
+  transition: transform 0.2s ease;
+}
+
+.nav-toggle-icon::before {
+  top: -6px;
+}
+
+.nav-toggle-icon::after {
+  top: 6px;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.48rem 0.85rem;
+  min-height: 40px;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid transparent;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--text-main);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.nav-link:hover {
+  background-color: var(--sec-bg);
+  border-color: var(--sec-border);
+}
+
+.nav-link.is-active[data-section="portada"] {
+  background-color: var(--sec-bg);
+  border-color: var(--sec-border);
+}
+
+.nav-link.is-active[data-section="educacion"],
+.nav-link[data-section="educacion"]:hover {
+  background-color: var(--edu-bg);
+  border-color: var(--edu-border);
+}
+
+.nav-link.is-active[data-section="pedagogia"],
+.nav-link[data-section="pedagogia"]:hover {
+  background-color: var(--ped-bg);
+  border-color: var(--ped-border);
+}
+
+.nav-link.is-active[data-section="lecturas"],
+.nav-link[data-section="lecturas"]:hover {
+  background-color: var(--lec-bg);
+  border-color: var(--lec-border);
+}
+
+.nav-link.is-active[data-section="reflexion"],
+.nav-link.is-active[data-section="referencias"] {
+  background-color: var(--sec-bg);
+  border-color: var(--sec-border);
+}
+
+/* ==========================================================================
+   Secciones generales
+   ========================================================================== */
+.section {
+  padding: 4.5rem 0;
+  scroll-margin-top: calc(var(--header-height) + 12px);
+}
+
+.section + .section {
+  border-top: var(--border-width) solid var(--border-neutral);
+}
+
+.section-header {
+  margin-bottom: 2.5rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: var(--radius-md);
+  border: var(--border-width) solid var(--border-neutral);
+  background-color: var(--bg-card);
+}
+
+.section-label {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+  color: var(--text-main);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.section-desc {
+  margin-bottom: 0;
+  color: var(--text-secondary);
+  max-width: 68ch;
+  font-size: 1.02rem;
+}
+
+/* Encabezados temáticos por sección */
+.header-educacion {
+  background-color: var(--edu-bg-soft);
+  border-color: var(--edu-border);
+  border-left: 6px solid var(--edu-accent);
+}
+
+.header-educacion .section-label {
+  background-color: var(--edu-bg);
+  border: var(--border-width) solid var(--edu-border);
+}
+
+.header-pedagogia {
+  background-color: var(--ped-bg-soft);
+  border-color: var(--ped-border);
+  border-left: 6px solid var(--ped-accent);
+}
+
+.header-pedagogia .section-label {
+  background-color: var(--ped-bg);
+  border: var(--border-width) solid var(--ped-border);
+}
+
+.header-lecturas {
+  background-color: var(--lec-bg-soft);
+  border-color: var(--lec-border);
+  border-left: 6px solid var(--lec-accent);
+}
+
+.header-lecturas .section-label {
+  background-color: var(--lec-bg);
+  border: var(--border-width) solid var(--lec-border);
+}
+
+.header-reflexion,
+.header-referencias {
+  background-color: var(--sec-bg-soft);
+  border-color: var(--sec-border);
+  border-left: 6px solid var(--sec-accent);
+}
+
+.header-reflexion .section-label,
+.header-referencias .section-label {
+  background-color: var(--sec-bg);
+  border: var(--border-width) solid var(--sec-border);
+}
+
+/* ==========================================================================
+   1. PORTADA
+   ========================================================================== */
+.section-portada {
+  padding-top: 4rem;
+  padding-bottom: 4.5rem;
+}
+
+.portada-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.section-pill {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  margin-bottom: 1.15rem;
+}
+
+.pill-secondary {
+  background-color: var(--sec-bg);
+  border: var(--border-width) solid var(--sec-border);
+  color: var(--text-main);
+}
+
+.portada-title {
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1.15rem;
+}
+
+.portada-subtitle {
+  font-size: 1.08rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+  max-width: 56ch;
+}
+
+.portada-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid transparent;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--text-main);
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-educacion {
+  background-color: var(--edu-bg);
+  border-color: var(--edu-accent);
+}
+
+.btn-educacion:hover {
+  background-color: #D2ECDC;
+}
+
+.btn-lecturas {
+  background-color: var(--lec-bg);
+  border-color: var(--lec-accent);
+}
+
+.btn-lecturas:hover {
+  background-color: #FCEFC0;
+}
+
+.portada-card {
+  background-color: var(--sec-bg);
+  border: var(--border-width) solid var(--sec-border);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+}
+
+.portada-card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: var(--border-width) solid var(--sec-border);
+}
+
+.meta-list {
+  margin: 0;
+  display: grid;
+  gap: 0.95rem;
+}
+
+.meta-item {
+  background-color: var(--bg-card);
+  border: var(--border-width) solid var(--sec-border);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1.1rem;
+}
+
+.meta-item dt {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.2rem;
+}
+
+.meta-item dd {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   Subsecciones de Educación y Pedagogía
+   ========================================================================== */
+.subsection + .subsection {
+  margin-top: 3.5rem;
+}
+
+.subsection-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.subsection-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+/* Filtros por lectura */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.filter-btn {
+  min-height: 42px;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: var(--border-width) solid var(--border-neutral);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 0.92rem;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.section-educacion .filter-btn:hover {
+  background-color: var(--edu-bg-soft);
+  border-color: var(--edu-border);
+}
+
+.section-educacion .filter-btn.is-active {
+  background-color: var(--edu-bg);
+  border-color: var(--edu-accent);
+  font-weight: 700;
+}
+
+.section-pedagogia .filter-btn:hover {
+  background-color: var(--ped-bg-soft);
+  border-color: var(--ped-border);
+}
+
+.section-pedagogia .filter-btn.is-active {
+  background-color: var(--ped-bg);
+  border-color: var(--ped-accent);
+  font-weight: 700;
+}
+
+/* Cuadrícula de significados por autor */
+.authors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+  gap: 1.35rem;
+}
+
+.author-card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-md);
+  border: var(--border-width) solid var(--border-neutral);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.author-card-edu {
+  border-color: var(--edu-border);
+  border-top: 4px solid var(--edu-accent);
+}
+
+.author-card-ped {
+  border-color: var(--ped-border);
+  border-top: 4px solid var(--ped-accent);
+}
+
+.author-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.author-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+.author-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.author-reading-tag {
+  display: inline-block;
+  padding: 0.24rem 0.65rem;
+  border-radius: 10px;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--text-main);
+}
+
+.author-card-edu .author-reading-tag {
+  background-color: var(--edu-bg);
+  border: 1px solid var(--edu-border);
+}
+
+.author-card-ped .author-reading-tag {
+  background-color: var(--ped-bg);
+  border: 1px solid var(--ped-border);
+}
+
+.author-page {
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.author-definition {
+  margin: 0;
+  color: var(--text-main);
+  line-height: 1.68;
+}
+
+/* ==========================================================================
+   Línea del tiempo horizontal + Panel de detalle inferior
+   ========================================================================== */
+.timeline-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.btn-timeline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 42px;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border-neutral);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.section-educacion .btn-timeline:not(:disabled):hover {
+  background-color: var(--edu-bg);
+  border-color: var(--edu-accent);
+}
+
+.section-pedagogia .btn-timeline:not(:disabled):hover {
+  background-color: var(--ped-bg);
+  border-color: var(--ped-accent);
+}
+
+.btn-timeline:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.timeline-track-wrapper {
+  border-radius: var(--radius-md);
+  border: var(--border-width) solid var(--border-neutral);
+  padding: 0.75rem 0.5rem 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.timeline-theme-educacion {
+  background-color: var(--edu-bg-soft);
+  border-color: var(--edu-border);
+}
+
+.timeline-theme-pedagogia {
+  background-color: var(--ped-bg-soft);
+  border-color: var(--ped-border);
+}
+
+.timeline-track {
+  overflow-x: auto;
+  padding: 0.75rem 0.85rem 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-neutral) transparent;
+}
+
+.timeline-track::-webkit-scrollbar {
+  height: 8px;
+}
+
+.timeline-track::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.timeline-track::-webkit-scrollbar-thumb {
+  background-color: rgba(38, 38, 38, 0.22);
+  border-radius: 999px;
+}
+
+.timeline-rail {
+  display: inline-flex;
+  min-width: 100%;
+  gap: 1.15rem;
+  position: relative;
+  align-items: stretch;
+}
+
+/* Línea conectora horizontal detrás de los puntos */
+.timeline-rail::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 3px;
+  border-radius: 999px;
+  z-index: 0;
+}
+
+.timeline-theme-educacion .timeline-rail::before {
+  background-color: var(--edu-border);
+}
+
+.timeline-theme-pedagogia .timeline-rail::before {
+  background-color: var(--ped-border);
+}
+
+.timeline-node {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 245px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  color: var(--text-main);
+}
+
+.timeline-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--bg-card);
+  border: 3px solid var(--border-neutral);
+  margin-left: 1rem;
+  margin-bottom: 0.85rem;
+  flex-shrink: 0;
+  transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.timeline-theme-educacion .timeline-dot {
+  border-color: var(--edu-accent);
+}
+
+.timeline-theme-pedagogia .timeline-dot {
+  border-color: var(--ped-accent);
+}
+
+.timeline-theme-educacion .timeline-node.is-active .timeline-dot {
+  background-color: var(--edu-accent);
+  box-shadow: 0 0 0 5px var(--edu-bg);
+  transform: scale(1.1);
+}
+
+.timeline-theme-pedagogia .timeline-node.is-active .timeline-dot {
+  background-color: var(--ped-accent);
+  box-shadow: 0 0 0 5px var(--ped-bg);
+  transform: scale(1.1);
+}
+
+.timeline-node-card {
+  width: 100%;
+  flex: 1;
+  background-color: var(--bg-card);
+  border: var(--border-width) solid var(--border-neutral);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.timeline-theme-educacion .timeline-node-card {
+  border-color: var(--edu-border);
+}
+
+.timeline-theme-educacion .timeline-node:hover .timeline-node-card,
+.timeline-theme-educacion .timeline-node.is-active .timeline-node-card {
+  background-color: var(--edu-bg);
+  border-color: var(--edu-accent);
+}
+
+.timeline-theme-pedagogia .timeline-node-card {
+  border-color: var(--ped-border);
+}
+
+.timeline-theme-pedagogia .timeline-node:hover .timeline-node-card,
+.timeline-theme-pedagogia .timeline-node.is-active .timeline-node-card {
+  background-color: var(--ped-bg);
+  border-color: var(--ped-accent);
+}
+
+.timeline-date {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+.timeline-node.is-active .timeline-date {
+  color: var(--text-main);
+}
+
+.timeline-event-short {
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--text-main);
+}
+
+/* Panel inferior con detalle del hito */
+.timeline-detail {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-md);
+  border: var(--border-width) solid var(--border-neutral);
+  padding: 1.65rem 1.85rem;
+}
+
+.detail-educacion {
+  border-color: var(--edu-border);
+  border-left: 6px solid var(--edu-accent);
+}
+
+.detail-pedagogia {
+  border-color: var(--ped-border);
+  border-left: 6px solid var(--ped-accent);
+}
+
+.timeline-detail-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.timeline-detail-badge {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-main);
+  padding: 0.32rem 0.8rem;
+  border-radius: 10px;
+}
+
+.detail-educacion .timeline-detail-badge {
+  background-color: var(--edu-bg);
+  border: var(--border-width) solid var(--edu-border);
+}
+
+.detail-pedagogia .timeline-detail-badge {
+  background-color: var(--ped-bg);
+  border: var(--border-width) solid var(--ped-border);
+}
+
+.timeline-detail-source {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.timeline-detail-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.timeline-detail-text {
+  margin: 0;
+  color: var(--text-main);
+  line-height: 1.7;
+  max-width: 78ch;
+}
+
+/* ==========================================================================
+   4. LECTURAS
+   ========================================================================== */
+.lecturas-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.75rem;
+}
+
+.lectura-tab {
+  text-align: left;
+  background-color: var(--bg-card);
+  border: var(--border-width) solid var(--lec-border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.2rem;
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.lectura-tab:hover {
+  background-color: var(--lec-bg-soft);
+}
+
+.lectura-tab.is-active {
+  background-color: var(--lec-bg);
+  border-color: var(--lec-accent);
+}
+
+.lectura-tab-eyebrow {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.lectura-tab.is-active .lectura-tab-eyebrow {
+  color: var(--text-main);
+}
+
+.lectura-tab-title {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--text-main);
+}
+
+.lectura-sheet {
+  background-color: var(--bg-card);
+  border: var(--border-width) solid var(--lec-border);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+}
+
+.lectura-sheet-head {
+  background-color: var(--lec-bg-soft);
+  border: var(--border-width) solid var(--lec-border);
+  border-radius: var(--radius-sm);
+  padding: 1.35rem 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.lectura-sheet-eyebrow {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 600;
+  background-color: var(--lec-bg);
+  border: 1px solid var(--lec-border);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  margin-bottom: 0.6rem;
+}
+
+.lectura-sheet-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.lectura-sheet-ref {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.lectura-description-block {
+  margin-bottom: 2rem;
+}
+
+.lectura-block-heading {
+  font-size: 1.12rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.lectura-description-text {
+  margin: 0;
+  line-height: 1.72;
+  color: var(--text-main);
+}
+
+.lectura-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.char-panel {
+  border-radius: var(--radius-md);
+  border: var(--border-width) solid var(--border-neutral);
+  background-color: var(--bg-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.char-panel-edu {
+  border-color: var(--edu-border);
+}
+
+.char-panel-ped {
+  border-color: var(--ped-border);
+}
+
+.char-panel-header {
+  padding: 1rem 1.35rem;
+  border-bottom: var(--border-width) solid transparent;
+}
+
+.char-panel-edu .char-panel-header {
+  background-color: var(--edu-bg);
+  border-bottom-color: var(--edu-border);
+}
+
+.char-panel-ped .char-panel-header {
+  background-color: var(--ped-bg);
+  border-bottom-color: var(--ped-border);
+}
+
+.char-panel-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.char-panel-body {
+  padding: 1.35rem;
+}
+
+.char-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.char-list li {
+  position: relative;
+  padding-left: 1.35rem;
+  line-height: 1.65;
+  color: var(--text-main);
+}
+
+.char-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.char-panel-edu .char-list li::before {
+  background-color: var(--edu-accent);
+}
+
+.char-panel-ped .char-list li::before {
+  background-color: var(--ped-accent);
+}
+
+.empty-note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   5. REFLEXIÓN
+   ========================================================================== */
+.reflexion-wrapper {
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+.reflexion-card {
+  background-color: var(--bg-card);
+  border: var(--border-width) solid var(--sec-border);
+  border-top: 6px solid var(--sec-border);
+  border-radius: var(--radius-md);
+  padding: 2.25rem 2.5rem;
+}
+
+.reflexion-body p {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--text-main);
+  margin-bottom: 1.35rem;
+}
+
+.reflexion-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   6. REFERENCIAS
+   ========================================================================== */
+.referencias-wrapper {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.referencias-card {
+  background-color: var(--bg-card);
+  border: var(--border-width) solid var(--sec-border);
+  border-radius: var(--radius-md);
+  padding: 2rem 2.25rem;
+}
+
+.referencias-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.referencias-list li {
+  padding-left: 2.25rem;
+  text-indent: -2.25rem;
+  line-height: 1.7;
+  color: var(--text-main);
+  overflow-wrap: break-word;
+}
+
+/* ==========================================================================
+   Pie de página discreto
+   ========================================================================== */
+.site-footer {
+  border-top: var(--border-width) solid var(--border-neutral);
+  padding: 2rem 0;
+  background-color: var(--bg-paper);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-note {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.footer-top-link {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.94rem;
+  text-decoration: none;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--sec-bg);
+  border: var(--border-width) solid var(--sec-border);
+  color: var(--text-main);
+}
+
+.footer-top-link:hover {
+  background-color: #DDE8F6;
+}
+
+/* ==========================================================================
+   Responsividad (Tablets y Móvil)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .portada-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .lectura-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-inline: 1.125rem;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+    min-height: 62px;
+    gap: 0.65rem;
+    padding-block: 0.5rem;
+  }
+
+  .brand-title {
+    font-size: 1.02rem;
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    flex-shrink: 0;
+    padding: 0.45rem 0.8rem;
+  }
+
+  .primary-nav {
+    display: none;
+    width: 100%;
+    padding-top: 0.5rem;
+    padding-bottom: 0.35rem;
+    border-top: var(--border-width) solid var(--border-neutral);
+  }
+
+  .primary-nav.is-open {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+  }
+
+  .nav-link {
+    width: 100%;
+    padding: 0.6rem 0.9rem;
+    min-height: 44px;
+  }
+
+  .section {
+    padding: 3.25rem 0;
+  }
+
+  .section-header {
+    padding: 1.25rem 1.25rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .authors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-node {
+    flex: 0 0 220px;
+  }
+
+  .timeline-detail {
+    padding: 1.35rem 1.25rem;
+  }
+
+  .lectura-sheet {
+    padding: 1.35rem;
+  }
+
+  .lectura-sheet-head {
+    padding: 1.15rem;
+  }
+
+  .reflexion-card,
+  .referencias-card {
+    padding: 1.5rem 1.35rem;
+  }
+
+  .referencias-list li {
+    padding-left: 1.5rem;
+    text-indent: -1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .timeline-track {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
